@@ -98,7 +98,7 @@ pub mod auth {
                 let jwk: Ed25519Okp = serde_json::from_slice(&jwk_bytes).unwrap_or_else(|e| {
                     error_code!(
                         PgSqlErrorCode::ERRCODE_DATATYPE_MISMATCH,
-                        "pg_session_jwt.jwk requires an ES256 JWK",
+                        "pg_session_jwt.jwk requires an Ed25519 (OKP) JWK",
                         e.to_string(),
                     )
                 });
@@ -106,7 +106,7 @@ pub mod auth {
                 VerifyingKey::from_bytes(&jwk.x).unwrap_or_else(|e| {
                     error_code!(
                         PgSqlErrorCode::ERRCODE_DATATYPE_MISMATCH,
-                        "pg_session_jwt.jwk requires an ES256 JWK",
+                        "pg_session_jwt.jwk requires an Ed25519 (OKP) JWK",
                         e.to_string()
                     )
                 })
